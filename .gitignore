@@ -1,0 +1,32 @@
+# Compilación de .NET
+bin/
+obj/
+artifacts/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Registros y archivos temporales
+*.log
+*.tmp
+*.temp
+
+# Configuración local y secretos
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Material auxiliar ajeno al producto
+contecto para otro chat/
+gestor-producto-proyecto/

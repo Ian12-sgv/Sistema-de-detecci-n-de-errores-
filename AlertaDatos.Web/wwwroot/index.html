@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Alertas de Inventario</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Integridad de inventario</p>
+      <h1>Sistema de Alertas</h1>
+    </div>
+    <div class="topbar-actions">
+      <button id="refreshButton" class="button secondary" type="button" title="Actualizar datos">
+        <span aria-hidden="true">↻</span>
+        Actualizar
+      </button>
+      <button id="scanButton" class="button primary" type="button" title="Ejecutar revision">
+        <span aria-hidden="true">▶</span>
+        Ejecutar revision
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="status-strip" aria-label="Totales por estado">
+      <div class="metric">
+        <span class="metric-label">Total</span>
+        <strong id="totalAlerts">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Pendientes</span>
+        <strong id="pendingAlerts">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Revisadas</span>
+        <strong id="reviewedAlerts">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Resueltas</span>
+        <strong id="resolvedAlerts">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Ignoradas</span>
+        <strong id="ignoredAlerts">0</strong>
+      </div>
+    </section>
+
+    <section class="run-band">
+      <div>
+        <span class="muted">Ultima revision</span>
+        <strong id="lastRun">Sin datos</strong>
+      </div>
+      <div>
+        <span class="muted">Detectadas</span>
+        <strong id="lastDetected">0</strong>
+      </div>
+      <div>
+        <span class="muted">Nuevas</span>
+        <strong id="lastNew">0</strong>
+      </div>
+      <div>
+        <span class="muted">Existentes</span>
+        <strong id="lastExisting">0</strong>
+      </div>
+    </section>
+
+    <section class="workbench">
+      <div class="toolbar">
+        <div class="field grow">
+          <label for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Codigo, nombre o referencia">
+        </div>
+        <div class="field">
+          <label for="statusFilter">Estado</label>
+          <select id="statusFilter">
+            <option value="">Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Revisada">Revisada</option>
+            <option value="Resuelta">Resuelta</option>
+            <option value="Ignorada">Ignorada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Codigo</th>
+              <th>Producto</th>
+              <th>Referencia</th>
+              <th>Tiendas</th>
+              <th>Situacion</th>
+              <th>Estado</th>
+              <th>Detectada</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="alertsBody"></tbody>
+        </table>
+      </div>
+
+      <footer class="pager">
+        <span id="pageInfo">0 resultados</span>
+        <div class="pager-actions">
+          <button id="prevPage" class="icon-button" type="button" title="Pagina anterior">‹</button>
+          <button id="nextPage" class="icon-button" type="button" title="Pagina siguiente">›</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <header class="drawer-header">
+        <div>
+          <p class="eyebrow">Detalle de alerta</p>
+          <h2 id="detailTitle">Selecciona una alerta</h2>
+        </div>
+        <button id="closeDrawer" class="icon-button" type="button" title="Cerrar">×</button>
+      </header>
+      <dl class="detail-list">
+        <div><dt>Codigo de barra</dt><dd id="detailCode">-</dd></div>
+        <div><dt>Referencia</dt><dd id="detailReference">-</dd></div>
+        <div><dt>Tiendas</dt><dd id="detailStores">-</dd></div>
+        <div><dt>Situacion</dt><dd id="detailWarehouse">-</dd></div>
+        <div><dt>Region</dt><dd id="detailRegion">-</dd></div>
+        <div><dt>Primera deteccion</dt><dd id="detailFirst">-</dd></div>
+        <div><dt>Ultima deteccion</dt><dd id="detailLast">-</dd></div>
+      </dl>
+
+      <div class="field">
+        <label for="detailStatus">Estado</label>
+        <select id="detailStatus">
+          <option value="Pendiente">Pendiente</option>
+          <option value="Revisada">Revisada</option>
+          <option value="Resuelta">Resuelta</option>
+          <option value="Ignorada">Ignorada</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="detailNotes">Notas</label>
+        <textarea id="detailNotes" rows="5" placeholder="Observaciones de seguimiento"></textarea>
+      </div>
+
+      <button id="saveDetail" class="button primary full" type="button">Guardar cambios</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
